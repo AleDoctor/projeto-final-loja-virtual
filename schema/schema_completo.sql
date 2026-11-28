@@ -63,6 +63,18 @@ CREATE TABLE IF NOT EXISTS itens_pedido (
     REFERENCES produtos (id_produto),
   CONSTRAINT ck_itens_quantidade CHECK (quantidade > 0)
 ) ENGINE=InnoDB;
+
+-- Histórico de mudanças de status dos pedidos (preenchida pelo trigger trg_pedidos_log_status).
+-- Sem chave estrangeira de propósito: o histórico deve sobreviver mesmo que o pedido seja apagado.
+CREATE TABLE IF NOT EXISTS log_status_pedido (
+  id_log          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_pedido       INT UNSIGNED    NOT NULL,
+  status_anterior VARCHAR(20)     NOT NULL,
+  status_novo     VARCHAR(20)     NOT NULL,
+  alterado_em     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_log),
+  KEY idx_log_pedido (id_pedido)
+) ENGINE=InnoDB;
 -- Views do banco loja_virtual
 USE loja_virtual;
 
@@ -216,6 +228,49 @@ BEGIN
     AND DATE(p.data_pedido) BETWEEN p_inicio AND p_fim
   GROUP BY DATE(p.data_pedido)
   ORDER BY dia;
+END$$
+
+DELIMITER ;
+-- Funções do banco loja_virtual
+USE loja_virtual;
+
+DROP FUNCTION IF EXISTS fn_total_pedido;
+
+DELIMITER $$
+
+-- Retorna o valor total de um pedido (soma de quantidade x preço unitário).
+-- Retorna 0 se o pedido não tiver itens ou não existir.
+CREATE FUNCTION fn_total_pedido(p_id_pedido INT UNSIGNED)
+RETURNS DECIMAL(10,2)
+READS SQL DATA
+BEGIN
+  DECLARE v_total DECIMAL(10,2);
+
+  SELECT COALESCE(SUM(quantidade * preco_unitario), 0)
+    INTO v_total
+    FROM itens_pedido
+   WHERE id_pedido = p_id_pedido;
+
+  RETURN v_total;
+END$$
+
+DELIMITER ;
+-- Triggers do banco loja_virtual
+USE loja_virtual;
+
+DROP TRIGGER IF EXISTS trg_pedidos_log_status;
+
+DELIMITER $$
+
+-- Registra no histórico toda mudança de status de um pedido
+CREATE TRIGGER trg_pedidos_log_status
+AFTER UPDATE ON pedidos
+FOR EACH ROW
+BEGIN
+  IF NOT (OLD.status <=> NEW.status) THEN
+    INSERT INTO log_status_pedido (id_pedido, status_anterior, status_novo)
+    VALUES (OLD.id_pedido, OLD.status, NEW.status);
+  END IF;
 END$$
 
 DELIMITER ;

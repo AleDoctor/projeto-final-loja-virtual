@@ -59,3 +59,15 @@ CREATE TABLE IF NOT EXISTS itens_pedido (
     REFERENCES produtos (id_produto),
   CONSTRAINT ck_itens_quantidade CHECK (quantidade > 0)
 ) ENGINE=InnoDB;
+
+-- Histórico de mudanças de status dos pedidos (preenchida pelo trigger trg_pedidos_log_status).
+-- Sem chave estrangeira de propósito: o histórico deve sobreviver mesmo que o pedido seja apagado.
+CREATE TABLE IF NOT EXISTS log_status_pedido (
+  id_log          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_pedido       INT UNSIGNED    NOT NULL,
+  status_anterior VARCHAR(20)     NOT NULL,
+  status_novo     VARCHAR(20)     NOT NULL,
+  alterado_em     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id_log),
+  KEY idx_log_pedido (id_pedido)
+) ENGINE=InnoDB;
