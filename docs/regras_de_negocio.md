@@ -15,6 +15,7 @@ Este documento descreve as regras de negócio implementadas no banco de dados `l
 | RN05 | O preço de um produto não pode ser negativo. | `produtos`: `CHECK (preco >= 0)` |
 | RN06 | O estoque de um produto não pode ficar negativo. | `produtos`: `CHECK (estoque >= 0)` |
 | RN07 | Um produto pode ser desativado (`ativo = 0`) sem ser apagado, e produtos inativos não podem ser vendidos. | `produtos.ativo` e `sp_adicionar_item` |
+| RN29 | O e-mail do cliente deve ter formato básico `algo@dominio.ext`. | `clientes`: `CHECK ck_clientes_email` (script `07_indices_e_alteracoes.sql`) |
 
 ## 2. Pedidos
 
