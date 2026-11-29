@@ -1,3 +1,9 @@
 .DS_Store
 *.log
 .env
+
+# Backups contêm dados pessoais: nunca versionar
+backup/
+backups/
+*.sql.gz
+*.sql.gpg

@@ -19,10 +19,12 @@ Estrutura do banco de dados **loja_virtual** (tabelas, views, procedures, funç�
 | `schema/05_functions.sql` | Função: fn_total_pedido |
 | `schema/06_triggers.sql` | Trigger: trg_pedidos_log_status |
 | `schema/07_indices_e_alteracoes.sql` | `ALTER TABLE`: índices de desempenho e constraint extra (executar depois do schema completo) |
+| `schema/08_seguranca_roles.sql` | Perfis (roles) e permissões de acesso (executar depois do schema completo) |
 | `schema/schema_completo.sql` | Banco + tabelas + views + procedures + função + trigger em um único arquivo |
 | `docs/modelo_conceitual.md` | Modelo conceitual (MER): entidades, relacionamentos, cardinalidades e visão geral das etapas |
 | `docs/modelo_logico.md` | Modelo lógico: tabelas, chaves e normalização (1FN, 2FN, 3FN) |
 | `docs/modelo_fisico.md` | Modelo físico: CREATE/ALTER TABLE, constraints e índices |
+| `docs/infraestrutura_operacoes.md` | Documentação do DBA: arquitetura, backup e DR, capacidade, segurança/LGPD e SLA |
 | `docs/regras_de_negocio.md` | Regras de negócio do banco |
 | `docs/objetos_programaveis.md` | Documentação de procedures, views, função e trigger |
 | `exportar_estrutura.sh` | Reexporta a estrutura a partir de um MySQL em execução |
@@ -32,6 +34,7 @@ Estrutura do banco de dados **loja_virtual** (tabelas, views, procedures, funç�
 - [Modelo conceitual (MER) e visão geral das etapas](docs/modelo_conceitual.md)
 - [Modelo lógico e normalização](docs/modelo_logico.md)
 - [Modelo físico](docs/modelo_fisico.md)
+- [Infraestrutura e operações (DBA)](docs/infraestrutura_operacoes.md)
 - [Regras de negócio](docs/regras_de_negocio.md)
 - [Objetos programáveis](docs/objetos_programaveis.md)
 
@@ -40,6 +43,7 @@ Estrutura do banco de dados **loja_virtual** (tabelas, views, procedures, funç�
 ```bash
 mysql -u usuario -p < schema/schema_completo.sql
 mysql -u usuario -p < schema/07_indices_e_alteracoes.sql
+mysql -u usuario -p < schema/08_seguranca_roles.sql   # perfis de acesso
 # opcional: dados de exemplo
 mysql -u usuario -p < schema/04_dados_exemplo.sql
 ```
