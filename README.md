@@ -20,6 +20,7 @@ Estrutura do banco de dados **loja_virtual** (tabelas, views, procedures, funç�
 | `schema/06_triggers.sql` | Trigger: trg_pedidos_log_status |
 | `schema/07_indices_e_alteracoes.sql` | `ALTER TABLE`: índices de desempenho e constraint extra (executar depois do schema completo) |
 | `schema/schema_completo.sql` | Banco + tabelas + views + procedures + função + trigger em um único arquivo |
+| `docs/modelo_conceitual.md` | Modelo conceitual (MER): entidades, relacionamentos, cardinalidades e visão geral das etapas |
 | `docs/modelo_logico.md` | Modelo lógico: tabelas, chaves e normalização (1FN, 2FN, 3FN) |
 | `docs/modelo_fisico.md` | Modelo físico: CREATE/ALTER TABLE, constraints e índices |
 | `docs/regras_de_negocio.md` | Regras de negócio do banco |
@@ -28,6 +29,7 @@ Estrutura do banco de dados **loja_virtual** (tabelas, views, procedures, funç�
 
 ## Documentação
 
+- [Modelo conceitual (MER) e visão geral das etapas](docs/modelo_conceitual.md)
 - [Modelo lógico e normalização](docs/modelo_logico.md)
 - [Modelo físico](docs/modelo_fisico.md)
 - [Regras de negócio](docs/regras_de_negocio.md)
